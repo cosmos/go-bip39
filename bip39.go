@@ -87,7 +87,7 @@ func MnemonicToByteArray(mnemonic string) ([]byte, error) {
 	if !IsMnemonicValid(mnemonic) {
 		return nil, fmt.Errorf("Invalid mnemonic")
 	}
-	mnemonicSlice := strings.Split(mnemonic, " ")
+	mnemonicSlice := strings.Fields(mnemonic)
 
 	bitSize := len(mnemonicSlice) * 11
 	err := validateEntropyWithChecksumBitSize(bitSize)
