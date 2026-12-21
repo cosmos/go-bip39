@@ -268,3 +268,17 @@ func testVectors() []Vector {
 		},
 	}
 }
+
+func TestMnemonicToByteArrayWhitespace(t *testing.T) {
+	mnemonic := "  abandon  abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about\n"
+	if !IsMnemonicValid(mnemonic) {
+		t.Fatal("expected IsMnemonicValid to accept whitespace-padded mnemonic")
+	}
+	b, err := MnemonicToByteArray(mnemonic)
+	if err != nil {
+		t.Fatalf("MnemonicToByteArray failed on valid mnemonic with extra whitespace: %v", err)
+	}
+	if len(b) == 0 {
+		t.Fatal("expected non-empty byte array")
+	}
+}
